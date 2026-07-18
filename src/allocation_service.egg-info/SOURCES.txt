@@ -1,0 +1,13 @@
+README.md
+pyproject.toml
+src/allocation/__init__.py
+src/allocation/adapters/__init__.py
+src/allocation/domain/__init__.py
+src/allocation/domain/model.py
+src/allocation/service_layer/__init__.py
+src/allocation_service.egg-info/PKG-INFO
+src/allocation_service.egg-info/SOURCES.txt
+src/allocation_service.egg-info/dependency_links.txt
+src/allocation_service.egg-info/requires.txt
+src/allocation_service.egg-info/top_level.txt
+tests/test_batches.py

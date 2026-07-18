@@ -1,0 +1,49 @@
+Metadata-Version: 2.4
+Name: allocation-service
+Version: 0.1.0
+Summary: Domain-driven inventory allocation service – learning DDD with Python
+Author-email: Yonghao Chen <chenyonghao6717@gmail.com>
+License-Expression: MIT
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: flask>=2.3.0
+Requires-Dist: sqlalchemy>=2.0.0
+Requires-Dist: redis>=4.6.0
+Requires-Dist: python-dotenv>=1.0.0
+Provides-Extra: dev
+Requires-Dist: pytest>=7.4.0; extra == "dev"
+Requires-Dist: pytest-cov>=4.1.0; extra == "dev"
+Requires-Dist: pytest-xdist>=3.3.0; extra == "dev"
+Requires-Dist: black>=23.0.0; extra == "dev"
+Requires-Dist: ruff>=0.0.280; extra == "dev"
+Requires-Dist: mypy>=1.5.0; extra == "dev"
+Requires-Dist: pre-commit>=3.3.0; extra == "dev"
+Provides-Extra: test
+Requires-Dist: pytest>=7.4.0; extra == "test"
+Requires-Dist: pytest-cov>=4.1.0; extra == "test"
+Requires-Dist: pytest-xdist>=3.3.0; extra == "test"
+
+# Allocation Service
+
+A domain-driven inventory allocation service – learning DDD with Python.
+
+## Purpose
+
+This project implements an **Inventory & Order Allocation Service** following the patterns from the book *Architecture Patterns with Python*.
+
+## Tech Stack
+
+- Python 3.10+
+- Flask / FastAPI
+- SQLAlchemy + PostgreSQL
+- Redis (event bus)
+- Docker Compose
+- Pytest
+
+## Status
+
+Currently working through Chapter 1: Domain Modeling.
