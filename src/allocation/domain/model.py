@@ -8,19 +8,30 @@ Sku = NewType("Sku", str)
 Reference = NewType("Reference", str)
 
 
-class OutOfStock(Exception):
+class DomainError(Exception):
     pass
 
 
-class LineNotAllocated(Exception):
+class OutOfStock(DomainError):
     pass
 
 
-@dataclass(frozen=True)
+class LineNotAllocated(DomainError):
+    pass
+
+
+class BatchNotFound(DomainError):
+    pass
+
+
+@dataclass(eq=True, frozen=False)
 class OrderLine:
     orderid: str
     sku: str
     qty: int
+
+    def __hash__(self):
+        return hash((self.orderid, self.sku, self.qty))
 
 
 @functools.total_ordering
