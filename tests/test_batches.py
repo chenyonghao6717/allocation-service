@@ -1,6 +1,12 @@
 import pytest
 from datetime import date, timedelta
-from src.allocation.domain.model import Batch, OrderLine, allocate, OutOfStock
+from src.allocation.domain.model import (
+    Batch,
+    OrderLine,
+    allocate,
+    OutOfStock,
+    LineNotAllocated,
+)
 
 today = date.today()
 tomorrow = today + timedelta(days=1)
@@ -108,3 +114,11 @@ def test_raises_out_of_stock_exception_if_cannot_allocate():
 
     with pytest.raises(OutOfStock, match="TABLE"):
         allocate(order2, [batch])
+
+
+def test_deallocating_an_unallocated_line_raises_error():
+    batch = Batch("batch-001", "TABLE", 20, eta=today)
+    line = OrderLine("order-123", "TABLE", 2)
+
+    with pytest.raises(LineNotAllocated):
+        batch.deallocate(line)

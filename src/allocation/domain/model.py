@@ -12,6 +12,10 @@ class OutOfStock(Exception):
     pass
 
 
+class LineNotAllocated(Exception):
+    pass
+
+
 @dataclass(frozen=True)
 class OrderLine:
     orderid: str
@@ -34,6 +38,10 @@ class Batch:
             self._allocations.add(line)
 
     def deallocate(self, line: OrderLine):
+        if line not in self._allocations:
+            raise LineNotAllocated(
+                f"Order line {line.orderid} is not in the allocations of batch: {self.reference}"
+            )
         self._allocations.discard(line)
 
     def can_allocate(self, line: OrderLine) -> bool:
