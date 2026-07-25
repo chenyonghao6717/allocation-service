@@ -1,3 +1,10 @@
+"""
+Compared with declarative style, imperative code used here is more verbose, but it also
+reverses the dependency. Instead of defining models by using SqlAlchemy, SqlAlchemy tables
+can be defined by using models. So domain models are decoupled from repositories and stays
+pure.
+"""
+
 from sqlalchemy import Table, Column, Integer, String, MetaData, Date, ForeignKey
 from sqlalchemy.orm import registry, relationship
 

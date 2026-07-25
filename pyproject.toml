@@ -19,10 +19,13 @@ classifiers = [
 ]
 requires-python = ">=3.10"
 dependencies = [
+    "fastapi>=0.100.0",
+    "uvicorn>=0.23.0",
     "flask>=2.3.0",
     "sqlalchemy>=2.0.0",
     "redis>=4.6.0",
     "python-dotenv>=1.0.0",
+    "requests>=2.34.0",
 ]
 
 [project.optional-dependencies]
@@ -39,6 +42,7 @@ test = [
     "pytest>=7.4.0",
     "pytest-cov>=4.1.0",
     "pytest-xdist>=3.3.0",
+    "tenacity>=9.0.0",
 ]
 
 [tool.setuptools.packages.find]

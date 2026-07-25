@@ -10,10 +10,13 @@ Classifier: Programming Language :: Python :: 3.11
 Classifier: Programming Language :: Python :: 3.12
 Requires-Python: >=3.10
 Description-Content-Type: text/markdown
+Requires-Dist: fastapi>=0.100.0
+Requires-Dist: uvicorn>=0.23.0
 Requires-Dist: flask>=2.3.0
 Requires-Dist: sqlalchemy>=2.0.0
 Requires-Dist: redis>=4.6.0
 Requires-Dist: python-dotenv>=1.0.0
+Requires-Dist: requests>=2.34.0
 Provides-Extra: dev
 Requires-Dist: pytest>=7.4.0; extra == "dev"
 Requires-Dist: pytest-cov>=4.1.0; extra == "dev"
@@ -26,6 +29,7 @@ Provides-Extra: test
 Requires-Dist: pytest>=7.4.0; extra == "test"
 Requires-Dist: pytest-cov>=4.1.0; extra == "test"
 Requires-Dist: pytest-xdist>=3.3.0; extra == "test"
+Requires-Dist: tenacity>=9.0.0; extra == "test"
 
 # Allocation Service
 
