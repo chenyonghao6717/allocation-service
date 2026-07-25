@@ -23,10 +23,23 @@ class AbstractRepository(abc.ABC):
     def commit(self):
         raise NotImplementedError
 
+    @abc.abstractmethod
+    def is_committed(self):
+        raise NotImplementedError
+
 
 class FakeRepository(AbstractRepository):
+    @staticmethod
+    def for_batch(ref, sku, qty, eta=None):
+        return FakeRepository(
+            [
+                model.Batch(ref, sku, qty, eta),
+            ]
+        )
+
     def __init__(self, batches: List[model.Batch] = None):
         self._batches = set(batches or [])
+        self.committed = False
 
     def add(self, batch: model.Batch) -> None:
         self._batches.add(batch)
@@ -41,15 +54,16 @@ class FakeRepository(AbstractRepository):
         return list(self._batches)
 
     def commit(self):
-        """
-        Do nothing
-        """
-        pass
+        self.commit = True
+
+    def is_committed(self):
+        return self._committed
 
 
 class SqlAlchemyRespository(AbstractRepository):
     def __init__(self, session: Session):
         self._session = session
+        self._committed = False
 
     def add(self, batch: model.Batch) -> None:
         self._session.add(batch)
@@ -65,3 +79,7 @@ class SqlAlchemyRespository(AbstractRepository):
 
     def commit(self):
         self._session.commit()
+        self._committed = True
+
+    def is_committed(self):
+        return self._committed

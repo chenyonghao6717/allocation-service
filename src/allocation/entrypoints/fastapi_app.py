@@ -1,5 +1,6 @@
 import logging
-from typing import Annotated
+from typing import Annotated, Optional
+import datetime
 
 from fastapi import FastAPI, Depends, HTTPException, status
 from fastapi.exceptions import RequestValidationError
@@ -29,6 +30,13 @@ class AllocateRequest(BaseModel):
 
 class AllocateResponse(BaseModel):
     batchref: str
+
+
+class AddBatchRequest(BaseModel):
+    ref: str
+    sku: str
+    qty: int
+    eta: Optional[str]
 
 
 class ErrorResponse(BaseModel):
@@ -71,7 +79,19 @@ async def validation_exception_handler(request, exc):
     "/allocate", response_model=AllocateResponse, status_code=status.HTTP_201_CREATED
 )
 async def allocate_endpoint(
-    request: AllocateRequest, repo: Annotated[AbstractRepository , Depends(get_repository)]
+    request: AllocateRequest,
+    repo: Annotated[AbstractRepository, Depends(get_repository)],
 ):
     batchref = services.allocate(request.orderid, request.sku, request.qty, repo)
     return AllocateResponse(batchref)
+
+
+@app.post("/add", status_code=status.HTTP_201_CREATED)
+async def add_batch(
+    request: AddBatchRequest,
+    repo: Annotated[AbstractRepository, Depends(get_repository)],
+):
+    eta = request.eta
+    if eta is not None:
+        eta = datetime.fromisoformat(eta).date()
+    services.add_batch(request.ref, request.sku, request.qty, eta, repo)
