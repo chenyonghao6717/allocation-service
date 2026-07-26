@@ -2,7 +2,7 @@ import pytest
 import requests
 
 from src.allocation import config
-from ..conftest import random_sku, random_batchref, random_orderid
+from ...conftest import random_sku, random_batchref, random_orderid
 
 
 def post_to_add_batch(ref, sku, qty, eta):

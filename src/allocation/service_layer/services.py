@@ -2,7 +2,7 @@ from typing import Optional
 from datetime import date
 
 from src.allocation.domain import model
-from src.allocation.adapters.repository import AbstractRepository
+from src.allocation.service_layer import unit_of_work
 
 
 class InvalidSku(Exception):
@@ -14,17 +14,25 @@ def is_valid_sku(sku, batches):
 
 
 def add_batch(
-    ref: str, sku: str, qty: str, eta: Optional[date], repo: AbstractRepository
+    ref: str,
+    sku: str,
+    qty: str,
+    eta: Optional[date],
+    uow: unit_of_work.AbstractUnitOfWork,
 ) -> None:
-    repo.add(model.Batch(ref, sku, qty, eta))
-    repo.commit()
+    with uow:
+        uow.batches.add(model.Batch(ref, sku, qty, eta))
+        uow.commit()
 
 
-def allocate(orderid: str, sku: str, qty: int, repo: AbstractRepository) -> str:
-    batches = repo.list()
-    if not is_valid_sku(sku, batches):
-        raise InvalidSku(f"Invalid sku {sku}")
+def allocate(
+    orderid: str, sku: str, qty: int, uow: unit_of_work.AbstractUnitOfWork
+) -> str:
     line = model.OrderLine(orderid, sku, qty)
-    batchref = model.allocate(line, batches)
-    repo.commit()
+    with uow:
+        batches = uow.batches.list()
+        if not is_valid_sku(line.sku, batches):
+            raise InvalidSku(f"Invalid sku {sku}")
+        batchref = model.allocate(line, batches)
+        uow.commit()
     return batchref

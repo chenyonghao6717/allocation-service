@@ -46,7 +46,7 @@ def test_fake_repository_raises_key_error_on_missing_batch():
 def test_repository_can_save_a_batch(session: Session):
     batch = model.Batch("batch1", "TABLE", 100, eta=None)
 
-    repo = repository.SqlAlchemyRespository(session)
+    repo = repository.SqlAlchemyRepository(session)
     repo.add(batch)
     session.commit()
 
@@ -89,7 +89,7 @@ def test_repository_can_retrieve_a_batch_with_allocations(session: Session):
         ).params(orderline_id=orderline_id, batch_id=batch_id)
     )
 
-    repo = repository.SqlAlchemyRespository(session)
+    repo = repository.SqlAlchemyRepository(session)
     retrieved = repo.get(batch_ref)
 
     expected = model.Batch(batch_ref, sku, stock, eta=None)
@@ -100,7 +100,7 @@ def test_repository_can_retrieve_a_batch_with_allocations(session: Session):
 
 
 def test_repository_raises_error_on_get_for_missing_batch(session: Session):
-    repo = repository.SqlAlchemyRespository(session)
+    repo = repository.SqlAlchemyRepository(session)
 
     with pytest.raises(model.BatchNotFound):
         repo.get("unknown-batch")

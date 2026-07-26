@@ -6,7 +6,7 @@ from sqlalchemy.orm import sessionmaker, Session
 
 
 from src.allocation.adapters.orm import metadata
-from src.allocation.adapters.repository import SqlAlchemyRespository
+from src.allocation.adapters.repository import SqlAlchemyRepository
 
 
 def get_session() -> Generator[Session, None, None]:
@@ -26,5 +26,5 @@ def get_session() -> Generator[Session, None, None]:
         engine.dispose()
 
 
-def get_repository(session: Session = Depends(get_session)) -> SqlAlchemyRespository:
-    return SqlAlchemyRespository(session)
+def get_repository(session: Session = Depends(get_session)) -> SqlAlchemyRepository:
+    return SqlAlchemyRepository(session)

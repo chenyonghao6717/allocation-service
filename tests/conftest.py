@@ -153,3 +153,18 @@ def add_stock(sqlite_session):
             dict(sku=sku),
         )
         sqlite_session.commit()
+
+
+@pytest.fixture
+def in_memory_db():
+    engine = create_engine("sqlite:///:memory:")
+    wait_for_sqlite_to_come_up(engine)
+    metadata.create_all(engine)
+    return engine
+
+
+@pytest.fixture
+def session_factory(in_memory_db):
+    start_mappers()
+    yield sessionmaker(bind=in_memory_db)
+    clear_mappers()
